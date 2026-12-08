@@ -1,0 +1,48 @@
+{
+  "theme": "Yeni başlangıçlar için içini dinleme günü",
+  "reel_hook": "Bugün kalbin kime çalışıyor?",
+  "general": {
+    "koc": "Enerjin yüksek ama acele etme; bugün bir adım geri durup planını gözden geçirmek sana zaman kazandıracak. Akşam saatlerinde güzel bir haber gelebilir.",
+    "boga": "Uzun süredir ertelediğin bir işi bitirmek için ideal bir gün. Maddi konularda küçük ama akıllıca bir karar, ay sonunda seni rahatlatacak.",
+    "ikizler": "Konuşmaların bugün her zamankinden daha etkili. Bir arkadaşınla yapacağın sohbet, kafandaki soru işaretlerini dağıtabilir.",
+    "yengec": "Duyguların yoğun ama bu sefer onlara yön veren sensin. Evinde küçük bir düzenleme yapmak ruhuna iyi gelecek.",
+    "aslan": "Sahne bugün yine senin; ancak alkıştan çok samimiyet kazandıracak. İş yerinde fikirlerini paylaşmaktan çekinme.",
+    "basak": "Detaylara olan dikkatin bugün bir hatayı önceden yakalamanı sağlayabilir. Kendine de biraz şefkat göstermeyi unutma.",
+    "terazi": "Dengede kalmak için başkalarını memnun etmek zorunda değilsin. Bugün kendi isteklerini önceliklendirmek sana iyi gelecek.",
+    "akrep": "Sezgilerin oldukça güçlü; içinden geçen o fikri hafife alma. Gün sonunda beklemediğin bir kapı aralanabilir.",
+    "yay": "Güneş burcunda ilerlerken özgüvenin tazeleniyor. Yeni bir şey öğrenmek ya da kısa bir plan yapmak için harika bir gün.",
+    "oglak": "Sorumlulukların ağır gelse de bugün yükünü paylaşabileceğin biri var. Yardım istemek güçsüzlük değil, akıllıca bir adım.",
+    "kova": "Farklı bakış açın bugün bir grubu ileri taşıyabilir. Sosyal medyada vakit geçirmek yerine yüz yüze bir buluşma planla.",
+    "balik": "Hayal gücün bugün sana yol gösteriyor; yaratıcı bir uğraşa zaman ayır. Akşam dinlenmeye ve suya yakın olmaya özen göster."
+  },
+  "love": {
+    "koc": "Partnerinle aranızdaki küçük gerginlik bugün tatlı bir sohbetle çözülebilir. Bekarsan ani bir tanışma kalbini hızlandırabilir.",
+    "boga": "Venüs'ün desteğiyle romantik bir sürpriz yapmak için doğru gün. Bekar Boğalar, eski bir tanıdığın mesajına dikkat.",
+    "ikizler": "Kalbinden geçenleri yazmak, söylemekten daha kolay gelebilir. İlişkindeysen ortak bir plan bağınızı güçlendirecek.",
+    "yengec": "Duygusal olarak açılmaya hazırsın; karşındakinin de aynı yerde olduğunu göreceksin. Bekarsan aile çevresinden bir tanışma olabilir.",
+    "aslan": "İlgi odağı olmayı seviyorsun ama bugün dinlemek seni daha çekici yapacak. Partnerinin küçük jestlerini fark et.",
+    "basak": "Mükemmeli aramak yerine anın tadını çıkar. İlişkindeki bir konuyu konuşmak için uygun bir akşam seni bekliyor.",
+    "terazi": "Flörtöz enerjin yükselişte; bir bakış her şeyi anlatabilir. İlişkindeysen birlikte yeni bir yer keşfetmeyi dene.",
+    "akrep": "Venüs burcunda ilerlerken çekiciliğin tavan yapıyor. Duygularını saklama; açık olmak bugün kazandırıyor.",
+    "yay": "Macera arayan kalbin bugün sakin bir anda huzuru bulabilir. Bekarsan bir seyahat ya da kurs ortamında tanışma ihtimali var.",
+    "oglak": "Ciddiyetinin altındaki sıcaklığı göstermek için güzel bir gün. Partnerine ne kadar değer verdiğini söyle.",
+    "kova": "Arkadaşlık ile aşk arasındaki çizgi bugün incelebilir. İlişkindeysen birlikte gülmek size en iyi gelen şey olacak.",
+    "balik": "Romantik hayallerin gerçeğe bir adım daha yakın. Sezgilerine güven ama karşındakinin sözlerine de kulak ver."
+  },
+  "love_short": {
+    "koc": "Tatlı bir sohbet gerginliği eritiyor.",
+    "boga": "Romantik bir sürpriz için doğru gün.",
+    "ikizler": "Kalbinden geçenleri yaz.",
+    "yengec": "Duygusal yakınlık artıyor.",
+    "aslan": "Dinlemek seni daha çekici yapıyor.",
+    "basak": "Anın tadını çıkar.",
+    "terazi": "Bir bakış her şeyi anlatabilir.",
+    "akrep": "Çekiciliğin tavan yapıyor.",
+    "yay": "Sakin bir anda huzuru buluyorsun.",
+    "oglak": "Sıcaklığını göster.",
+    "kova": "Arkadaşlık aşka dönüşebilir.",
+    "balik": "Hayaller gerçeğe yaklaşıyor."
+  },
+  "posts_hashtags": ["#dailyhoroscopeturkey", "#burçyorumları", "#günlükburç", "#astroloji", "#burçlar", "#horoscope", "#zodiac", "#astrology", "#koç", "#boğa", "#ikizler", "#yengeç", "#aslan", "#başak"],
+  "reel_hashtags": ["#dailyhoroscopeturkey", "#aşkyorumu", "#burçyorumları", "#günlükburç", "#aşk", "#astroloji", "#burçlar", "#lovehoroscope", "#zodiac", "#astrology", "#reels", "#keşfet"]
+}
