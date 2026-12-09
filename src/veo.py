@@ -1,4 +1,4 @@
-"""Reel background: an 8-second dreamy cosmic clip with ambient sound from Veo 3.1 Lite (Vertex AI)."""
+"""Reel background: an 8-second cosmic clip (mood follows the day's topic) with ambient sound from Veo 3.1 Lite (Vertex AI)."""
 import random
 import time
 
@@ -17,34 +17,43 @@ class VideoTransient(Exception):
     """Temporary Veo/Vertex problem; retry later."""
 
 
-STYLE = (
-    "Vertical 9:16 cinematic background video, no text, no letters, no logos, no people, no faces. "
-    "Slow, smooth, hypnotic motion with a gentle slow camera drift; the composition stays calm and fairly dark in the "
-    "middle so white text can be laid over it. Dreamy, romantic, magical astrology mood, deep violet, midnight blue, "
-    "rose pink and soft gold palette, sparkling stars, soft bokeh. "
-    "Sound: soft dreamy ambient music pad with gentle shimmering chimes and a warm, romantic, slow feeling; "
-    "no vocals, no speech, no sudden sounds."
-)
+MOODS = {
+    "love": ("Dreamy, romantic, magical astrology mood, deep violet, midnight blue, rose pink and soft gold palette, "
+             "sparkling stars, soft bokeh.", "warm, romantic, slow feeling"),
+    "money": ("Luxurious, abundant, magical astrology mood, deep midnight blue, warm gold and a touch of emerald "
+              "palette, sparkling stars, soft golden bokeh.", "warm, uplifting, prosperous, slow feeling"),
+    "health": ("Calm, fresh, healing, peaceful astrology mood, deep teal, soft green, aqua and silver palette, "
+               "gentle light, soft bokeh.", "calm, relaxing, meditative, slow feeling"),
+}
 
 
-def pick_scene(exclude: str | None = None) -> str:
-    scenes = yaml.safe_load(config.BACKGROUNDS_FILE.read_text(encoding="utf-8"))["scenes"]
+def style(topic: str) -> str:
+    look, feel = MOODS[topic]
+    return ("Vertical 9:16 cinematic background video, no text, no letters, no logos, no people, no faces. "
+            "Slow, smooth, hypnotic motion with a gentle slow camera drift; the composition stays calm and fairly dark "
+            f"in the middle so white text can be laid over it. {look} "
+            f"Sound: soft dreamy ambient music pad with gentle shimmering chimes and a {feel}; "
+            "no vocals, no speech, no sudden sounds.")
+
+
+def pick_scene(topic: str, exclude: str | None = None) -> str:
+    scenes = yaml.safe_load(config.BACKGROUNDS_FILE.read_text(encoding="utf-8"))[topic]
     options = [s for s in scenes if s != exclude] or scenes
     return random.choice(options)
 
 
-def generate(scene: str, day: str, attempt: int) -> str:
+def generate(scene: str, topic: str, day: str, attempt: int) -> str:
     client = genai.Client(vertexai=True, project=config.PROJECT_ID, location=config.REGION)
     op = client.models.generate_videos(
         model=config.VEO_MODEL,
-        prompt=f"{scene}. {STYLE}",
+        prompt=f"{scene}. {style(topic)}",
         config=types.GenerateVideosConfig(
             aspect_ratio="9:16",
             resolution=config.VEO_RESOLUTION,
             duration_seconds=config.VEO_DURATION,
             number_of_videos=1,
             generate_audio=True,
-            output_gcs_uri=f"gs://{config.BUCKET}/reel/{day}/bg{attempt}/",
+            output_gcs_uri=f"gs://{config.BUCKET}/reel/{day}/{topic}-bg{attempt}/",
         ),
     )
     deadline = time.time() + 15 * 60

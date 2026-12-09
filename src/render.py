@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import config
 from .signs import PAGES, tr_date, tr_upper
+from .topics import TOPICS
 
 GOLD = (236, 203, 128)
 GOLD_SOFT = (236, 203, 128, 110)
@@ -95,6 +96,36 @@ def heart(d: ImageDraw.ImageDraw, cx: float, cy: float, size: float, fill) -> No
         t = 2 * math.pi * i / 60
         pts.append((cx + 16 * math.sin(t) ** 3 * s, cy - (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) * s))
     d.polygon(pts, fill=fill)
+
+
+def coin(d: ImageDraw.ImageDraw, cx: float, cy: float, size: float, fill) -> None:
+    r = size / 2
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill)
+    ri = r * 0.74
+    d.ellipse((cx - ri, cy - ri, cx + ri, cy + ri), outline=(120, 80, 20, 255), width=max(2, int(r * 0.1)))
+    sparkle(d, cx, cy, r * 0.5, (120, 80, 20, 255))
+
+
+def leaf(d: ImageDraw.ImageDraw, cx: float, cy: float, size: float, fill) -> None:
+    h, w = size / 2, size * 0.3
+    pts = []
+    for i in range(41):  # two arcs from tip to tip, tilted 35 degrees
+        t = i / 40
+        pts.append((w * math.sin(math.pi * t), -h + 2 * h * t))
+    for i in range(41):
+        t = i / 40
+        pts.append((-w * math.sin(math.pi * t), h - 2 * h * t))
+    a = math.radians(35)
+    rot = [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in pts]
+    d.polygon(rot, fill=fill)
+    vein = (20, 70, 40, 255)
+    d.line([(cx + h * 0.9 * math.sin(a), cy - h * 0.9 * math.cos(a)), (cx - h * 1.15 * math.sin(a), cy + h * 1.15 * math.cos(a))],
+           fill=vein, width=max(2, int(size * 0.05)))
+
+
+def topic_icon(topic: str, d: ImageDraw.ImageDraw, cx: float, cy: float, size: float, alpha: int = 255) -> None:
+    t = TOPICS[topic]
+    {"heart": heart, "coin": coin, "leaf": leaf}[t["icon"]](d, cx, cy, size, (*t["color"], alpha))
 
 
 # ---------------------------------------------------------------- text helpers
@@ -219,26 +250,28 @@ def _canvas():
 
 
 def reel_intro(day: date, content: dict, sky: dict, out: Path) -> Path:
+    t = TOPICS[content["topic"]]
     im, d = _canvas()
     x0, x1, y0, y1 = 70, RW - 70, 580, 1290
     d.rounded_rectangle((x0, y0, x1, y1), radius=40, fill=CARD_FILL, outline=GOLD_SOFT, width=3)
-    heart(d, RW / 2, y0 + 110, 70, (*PINK, 235))
+    topic_icon(content["topic"], d, RW / 2, y0 + 110, 70, 235)
     sparkle(d, RW / 2 - 90, y0 + 80, 18, GOLD)
     sparkle(d, RW / 2 + 92, y0 + 125, 13, GOLD)
     d.text((RW / 2, y0 + 230), "GÜNLÜK", font=font("title", 46, 600), fill=MUTED, anchor="mm")
-    tf = fit_width("AŞK YORUMLARI", "title", 800, x1 - x0 - 80, 92)
-    d.text((RW / 2, y0 + 320), "AŞK YORUMLARI", font=tf, fill=GOLD, anchor="mm")
+    tf = fit_width(t["title"], "title", 800, x1 - x0 - 80, 92)
+    d.text((RW / 2, y0 + 320), t["title"], font=tf, fill=GOLD, anchor="mm")
     d.text((RW / 2, y0 + 410), tr_date(day), font=font("body", 36, 500), fill=WHITE, anchor="mm")
     f, lines, lh = fit(content["reel_hook"], "body", 600, x1 - x0 - 120, 180, 50, 34)
     for j, line in enumerate(lines):
         d.text((RW / 2, y0 + 520 + j * lh), line, font=f, fill=WHITE, anchor="mm")
-    venus = sky["planets"]["Venüs"]["sign"]
-    moon_line(d, RW / 2, y1 - 70, f"Ay {sky['planets']['Ay']['sign']} · Venüs {venus} burcunda", 28, MUTED)
+    planet = t["planet"]
+    moon_line(d, RW / 2, y1 - 70, f"Ay {sky['planets']['Ay']['sign']} · {planet} {sky['planets'][planet]['sign']} burcunda",
+              28, MUTED)
     im.save(out)
     return out
 
 
-def reel_sign(sign: tuple, text: str, out: Path) -> Path:
+def reel_sign(sign: tuple, text: str, topic: str, out: Path) -> Path:
     key, name, glyph, _e, dates = sign
     im, d = _canvas()
     x0, x1 = 70, RW - 70
@@ -256,26 +289,27 @@ def reel_sign(sign: tuple, text: str, out: Path) -> Path:
     d.text((RW / 2, y0 + 160), tr_upper(name), font=font("title", 86, 800), fill=GOLD, anchor="mm")
     d.text((RW / 2, y0 + 228), dates, font=font("body", 30, 500), fill=MUTED, anchor="mm")
     lab_f = font("body", 28, 700)
-    label = "AŞK YORUMU"
+    label = TOPICS[topic]["label"]
     lw = lab_f.getlength(label)
-    heart(d, RW / 2 - lw / 2 - 26, y0 + 278, 26, (*PINK, 255))
-    d.text((RW / 2 + 12, y0 + 278), label, font=lab_f, fill=PINK, anchor="mm")
+    topic_icon(topic, d, RW / 2 - lw / 2 - 26, y0 + 278, 26)
+    d.text((RW / 2 + 12, y0 + 278), label, font=lab_f, fill=TOPICS[topic]["color"], anchor="mm")
     for j, line in enumerate(lines):
         d.text((RW / 2, y0 + 340 + j * lh + lh / 2), line, font=f, fill=WHITE, anchor="mm")
     im.save(out)
     return out
 
 
-def reel_outro(out: Path) -> Path:
+def reel_outro(topic: str, out: Path) -> Path:
     im, d = _canvas()
     x0, x1, y0, y1 = 70, RW - 70, 640, 1300
     d.rounded_rectangle((x0, y0, x1, y1), radius=40, fill=CARD_FILL, outline=GOLD_SOFT, width=3)
-    heart(d, RW / 2, y0 + 100, 60, (*PINK, 235))
-    d.text((RW / 2, y0 + 210), "Burcunu ve sevdiğinin", font=font("body", 44, 600), fill=WHITE, anchor="mm")
-    d.text((RW / 2, y0 + 270), "burcunu yorumlara yaz!", font=font("body", 44, 600), fill=WHITE, anchor="mm")
+    topic_icon(topic, d, RW / 2, y0 + 100, 60, 235)
+    l1, l2 = TOPICS[topic]["outro"]
+    d.text((RW / 2, y0 + 210), l1, font=font("body", 44, 600), fill=WHITE, anchor="mm")
+    d.text((RW / 2, y0 + 270), l2, font=font("body", 44, 600), fill=WHITE, anchor="mm")
     d.text((RW / 2, y0 + 380), "TAKİP ET", font=font("title", 52, 800), fill=GOLD, anchor="mm")
     d.text((RW / 2, y0 + 450), f"@{config.ACCOUNT}", font=font("body", 40, 600), fill=GOLD, anchor="mm")
-    d.text((RW / 2, y0 + 545), "Her gün 11:00 günlük · 14:00 aşk yorumları", font=font("body", 30, 500), fill=MUTED, anchor="mm")
+    d.text((RW / 2, y0 + 545), "Her gün 11:00 günlük · 14:00 aşk, para, sağlık", font=font("body", 30, 500), fill=MUTED, anchor="mm")
     im.save(out)
     return out
 

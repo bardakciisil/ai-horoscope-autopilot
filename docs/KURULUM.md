@@ -7,9 +7,9 @@ Bu rehber, otomasyonu sıfırdan kendi Google Cloud projende ve kendi Instagram 
 | Saat (İstanbul) | Paylaşım | Üretim |
 |---|---|---|
 | **11:00** | **2 görsel gönderi** (1080×1350): 1. gönderi Koç, Boğa, İkizler, Yengeç, Aslan, Başak · 2. gönderi Terazi, Akrep, Yay, Oğlak, Kova, Balık. Her burcun günlük genel yorumu görselin içinde, caption'da da tam metin. | Claude 12 burcun yorumunu o günün gerçek gökyüzü verisiyle yazar. Arka plan sanatını **Gemini 3.1 Flash-Lite Image** üretir; kartlar ve Türkçe metinler kodla (Pillow) yazılır. |
-| **14:00** | **Aşk yorumları Reels'i** (~72 sn, 1080×1920, sesli): giriş kartı + 12 burç + kapanış. | **Veo 3.1 Lite** her gün yeni bir romantik/kozmik arka plan videosu ve ambient ses üretir; FFmpeg yazı kartlarını üstüne bindirir. |
+| **14:00** | **Konulu Reels** (~72 sn, 1080×1920, sesli): giriş kartı + 12 burç + kapanış. Konu her gün sırayla değişir: **aşk → para ve zenginlik → sağlık** → aşk … (8 Aralık 2026 aşk günüydü; sıra `src/topics.py`). | **Veo 3.1 Lite** her gün konuya uygun yeni bir kozmik arka plan videosu ve ambient ses üretir; FFmpeg yazı kartlarını üstüne bindirir. |
 
-İşler 10:50 ve 13:30'da başlar, her şeyi hazırlar ve tam 11:00 / 14:00'te paylaşır. Telegram'a 🔮/💘 başladı → ✅ link (veya ⚠️ yedek kullanıldı / ❌ hata) mesajı gelir.
+İşler 10:50 ve 13:30'da başlar, her şeyi hazırlar ve tam 11:00 / 14:00'te paylaşır. Telegram'a 🔮/🎬 başladı → ✅ link (veya ⚠️ yedek kullanıldı / ❌ hata) mesajı gelir.
 
 **Yedekler:** Gemini görsel üretemezse yıldızlı arka plan çizilir; Veo video üretemezse Gemini'nin dikey görseli (o da olmazsa yıldızlı arka plan) kullanılır. Paylaşım hiçbir zaman bu yüzden atlanmaz.
 

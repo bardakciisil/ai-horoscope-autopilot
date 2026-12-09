@@ -1,6 +1,7 @@
-# Aşk Reels'inin arka plan videosu (Veo) her gün bu sahnelerden biriyle üretilir; ardışık iki gün aynı sahne seçilmez.
-# Sahneler İngilizce yazılır (Veo için). Metin bu videonun üstüne binecek, o yüzden sakin ve hafif karanlık sahneler seçin.
-scenes:
+# 14:00 Reels'inin arka plan videosu (Veo) her gün günün konusuna (aşk / para / sağlık) ait sahnelerden biriyle üretilir;
+# aynı konunun bir önceki sahnesi tekrar seçilmez. Sahneler İngilizce yazılır (Veo için). Metin bu videonun üstüne
+# binecek, o yüzden sakin ve hafif karanlık sahneler seçin.
+love:
   - Rose-pink and violet nebula slowly swirling in deep space, tiny glittering stars drifting toward the camera
   - Soft pink rose petals floating weightlessly through a starry violet night sky, faint golden dust trails
   - A glowing crescent moon behind thin lilac clouds, twinkling stars and a gentle shimmer of gold particles
@@ -10,6 +11,22 @@ scenes:
   - Floating golden sparkles and soft pink light orbs drifting slowly through a velvet-dark cosmic space
   - A slowly rotating spiral galaxy in rose and lavender tones, with shooting stars passing far in the distance
   - Dreamy pink clouds drifting through a twilight sky full of stars, soft golden moonlight glow at the top
-  - Shimmering iridescent stardust forming slow waves in a deep indigo night sky, gentle lens flares
   - A full moon with a soft pink halo above calm silhouetted mountains, stars gently twinkling
-  - Slowly falling glittering stars like snow in a soft violet night, faint romantic pink glow
+money:
+  - Slowly falling golden glitter and tiny shimmering gold particles drifting through a deep midnight-blue starry sky
+  - A warm golden nebula slowly swirling in deep space, scattered gold stars twinkling softly
+  - Golden constellation lines slowly connecting bright stars across a dark navy sky with a soft emerald glow
+  - A glowing golden full moon above calm dark water, a shimmering path of gold light rippling slowly
+  - Soft golden light orbs and warm bokeh drifting slowly through a velvet-dark cosmic space with faint green aurora
+  - A slowly rotating spiral galaxy in gold and deep emerald tones, tiny sparkles floating toward the camera
+  - Golden sunrise light spreading slowly over a calm sea of clouds under fading stars
+  - Shimmering gold stardust forming slow waves in a deep indigo night sky, gentle warm lens flares
+health:
+  - A calm misty forest at dawn with soft green light, tiny glowing particles floating slowly under fading stars
+  - Gentle turquoise and green aurora ribbons slowly moving over a still lake under a starry sky
+  - Soft morning light rising over calm dark mountains, thin mist drifting slowly, last stars fading in a teal sky
+  - Slow-moving clouds in mint, teal and soft gold tones drifting across a peaceful twilight sky with a crescent moon
+  - Glowing green and aqua light orbs drifting slowly through a calm deep-blue cosmic space, gentle sparkles
+  - Calm ocean waves rolling slowly under a moonlit teal night sky, soft silver light on the water
+  - A serene nebula in emerald, teal and soft white tones slowly breathing in deep space
+  - Fresh dew-covered leaves in soft focus with tiny glowing particles rising slowly, dark calm background

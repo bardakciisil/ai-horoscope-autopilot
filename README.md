@@ -2,7 +2,7 @@
 
 **A fully autonomous, serverless astrology studio that writes, designs, films and publishes a Turkish daily horoscope to Instagram every day — with zero human input.**
 
-Every morning a Cloud Run Job reads the **real sky** (planet positions, Moon sign and phase, retrogrades), has **Claude** write a fresh general and love reading for all 12 zodiac signs, paints new background art with **Gemini 3.1 Flash-Lite Image**, typesets the Turkish text on top in code, and publishes two image posts at **11:00**. At **14:00** a second job turns the love readings into a ~70-second Reel over a dreamy **Veo 3.1 Lite** video with ambient sound. Everything goes out to [**@dailyhoroscopeturkey**](https://www.instagram.com/dailyhoroscopeturkey) through the official **Instagram Graph API**, and a Telegram bot reports every step.
+Every morning a Cloud Run Job reads the **real sky** (planet positions, Moon sign and phase, retrogrades), has **Claude** write a fresh general reading for all 12 zodiac signs, paints new background art with **Gemini 3.1 Flash-Lite Image**, typesets the Turkish text on top in code, and publishes two image posts at **11:00**. At **14:00** a second job writes a themed reading — rotating daily **love → money & abundance → health** — and turns it into a ~70-second Reel over a dreamy **Veo 3.1 Lite** video with ambient sound. Everything goes out to [**@dailyhoroscopeturkey**](https://www.instagram.com/dailyhoroscopeturkey) through the official **Instagram Graph API**, and a Telegram bot reports every step.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
@@ -15,7 +15,7 @@ Every morning a Cloud Run Job reads the **real sky** (planet positions, Moon sig
   <img alt="Docker" src="https://img.shields.io/badge/Docker-container-2496ED?logo=docker&logoColor=white">
 </p>
 
-> 🇹🇷 **Kısaca:** [@dailyhoroscopeturkey](https://www.instagram.com/dailyhoroscopeturkey) Instagram hesabı için kendi kendine çalışan bir burç yorumu stüdyosu. Her gün **11:00**'de 12 burcun günlük genel yorumunu iki görsel gönderi olarak (ilk 6 burç + son 6 burç), **14:00**'te ise 12 burcun aşk yorumunu sesli bir Reels olarak paylaşır. Yorumları o günün **gerçek gökyüzü** verisine (Ay'ın burcu ve evresi, retro gezegenler, Venüs/Mars konumu) dayanarak Claude yazar; görsellerin arka planını Gemini, Reels videosunu Veo üretir, Türkçe metinler ise harf hatası olmasın diye kodla yazılır. Tamamen sunucusuz (Google Cloud) çalışır, her adımı kaydeder, hata olursa kaldığı yerden devam eder ve Telegram'dan haber verir. Kurulum rehberi: [docs/KURULUM.md](docs/KURULUM.md)
+> 🇹🇷 **Kısaca:** [@dailyhoroscopeturkey](https://www.instagram.com/dailyhoroscopeturkey) Instagram hesabı için kendi kendine çalışan bir burç yorumu stüdyosu. Her gün **11:00**'de 12 burcun günlük genel yorumunu iki görsel gönderi olarak (ilk 6 burç + son 6 burç), **14:00**'te ise 12 burcun konulu yorumunu sesli bir Reels olarak paylaşır; konu her gün sırayla değişir: aşk → para ve zenginlik → sağlık. Yorumları o günün **gerçek gökyüzü** verisine (Ay'ın burcu ve evresi, retro gezegenler, Venüs/Mars konumu) dayanarak Claude yazar; görsellerin arka planını Gemini, Reels videosunu Veo üretir, Türkçe metinler ise harf hatası olmasın diye kodla yazılır. Tamamen sunucusuz (Google Cloud) çalışır, her adımı kaydeder, hata olursa kaldığı yerden devam eder ve Telegram'dan haber verir. Kurulum rehberi: [docs/KURULUM.md](docs/KURULUM.md)
 
 ---
 
@@ -23,7 +23,7 @@ Every morning a Cloud Run Job reads the **real sky** (planet positions, Moon sig
 
 Daily horoscope pages are among the most consistent content formats on Instagram — but they only work if they appear **every single day, on time**, with texts that feel fresh rather than copy-pasted. That is exactly the kind of work that burns out a human and suits a machine. The goal of this project is an account that runs itself:
 
-- **A reliable daily rhythm** — followers learn that the readings drop at 11:00 and the love Reel at 14:00.
+- **A reliable daily rhythm** — followers learn that the readings drop at 11:00 and the themed Reel (love / money / health) at 14:00.
 - **Credible content** — every text is grounded in the actual planetary positions of the day, not generic filler.
 - **An on-brand, premium look** — new artwork every day, always the same midnight-and-gold identity.
 - **Flawless Turkish** — image models still misspell long Turkish text (ş, ğ, ı, İ…), so they only paint the art; every letter is typeset by code.
@@ -35,7 +35,7 @@ Daily horoscope pages are among the most consistent content formats on Instagram
   <tr>
     <th>11:00 · Post 1/2 — Aries → Virgo</th>
     <th>11:00 · Post 2/2 — Libra → Pisces</th>
-    <th>14:00 · Love Reel</th>
+    <th>14:00 · Reel (love / money / health)</th>
   </tr>
   <tr>
     <td><img src="docs/images/post1.jpg" width="270" alt="Post 1: daily horoscope for the first six signs"></td>
@@ -47,7 +47,7 @@ Daily horoscope pages are among the most consistent content formats on Instagram
 | | |
 |---|---|
 | 🔭 **Reads the sky** | Computes the day's tropical-zodiac positions of the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn, the retrogrades and the Moon phase (`ephem`). |
-| ✍️ **Writes** | One Claude call returns, for all 12 signs, a general reading (posts), a love reading (Reel) and a one-line love summary (caption), plus the day's theme, a Reel hook and hashtag sets — in natural Turkish, referencing the real transits and avoiding what was said on previous days. |
+| ✍️ **Writes** | One Claude call returns a general reading for all 12 signs (posts) plus the day's theme and hashtags; a second call writes the Reel's reading on the day's topic (love → money & abundance → health, rotating daily), a one-line summary per sign (caption), a hook and hashtags — in natural Turkish, referencing the real transits and avoiding what was said on previous days. |
 | 🎨 **Designs** | Gemini 3.1 Flash-Lite Image paints a new, text-free 4:5 celestial artwork for each post. Pillow lays the brand on top: title, date, Moon badge and six glass cards with gold zodiac glyphs, with each reading auto-fitted to its card. |
 | 🎬 **Films** | Veo 3.1 Lite renders an 8-second 9:16 romantic cosmic clip **with ambient music**. FFmpeg loops it seamlessly (ping-pong) and fades in an intro card, 12 sign cards (5.5 s each) and an outro — about 72 s, 1080×1920, H.264/AAC. |
 | 📤 **Publishes** | Short-lived signed URLs → Graph API containers → wait until processed → publish exactly at 11:00 / 14:00 → permalinks. Captions carry the full readings, calls to action and hashtags, kept under Instagram's 2,200-character limit. |
@@ -60,7 +60,7 @@ flowchart LR
     S1[⏰ Scheduler<br/>10:50 Istanbul] --> J1[🐳 Cloud Run Job<br/>horoscope-posts]
     S2[⏰ Scheduler<br/>13:30 Istanbul] --> J2[🐳 Cloud Run Job<br/>horoscope-reel]
     J1 --> A[🔭 Sky engine<br/>ephem]
-    A --> C[✍️ Claude<br/>12 general + 12 love readings]
+    A --> C[✍️ Claude<br/>12 general + 12 love/money/health readings]
     C --> F[(🔥 Firestore<br/>daily run state)]
     J1 --> N[🎨 Gemini 3.1 Flash-Lite Image<br/>background art]
     N --> P[🖋️ Pillow<br/>Turkish typesetting]
@@ -99,7 +99,8 @@ The posts job writes the day's texts once and stores them in Firestore; the Reel
 ├── src/
 │   ├── main.py         # orchestrator: posts | reel | preview (idempotent, resumable, --dry-run, --no-wait)
 │   ├── astro.py        # real planet positions, retrogrades, Moon phase (tropical zodiac)
-│   ├── content.py      # Claude: 12 general + 12 love readings, captions, hashtags
+│   ├── content.py      # Claude: 12 general + 12 themed Reel readings, captions, hashtags
+│   ├── topics.py       # Reel topic rotation: love -> money -> health
 │   ├── image_gen.py    # Gemini 3.1 Flash-Lite Image background art (Vertex AI, global endpoint)
 │   ├── render.py       # Pillow: post designs, Reel text cards, starfield fallback
 │   ├── veo.py          # Veo 3.1 Lite background clip with ambient audio
